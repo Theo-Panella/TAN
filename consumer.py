@@ -23,14 +23,11 @@ class env_vars():
     addr_rabbitmq   = os.getenv("ADDR_RABBITMQ")
 
 class analyze():
-    count = 0
     def catch_each_log(batch_log):
         batch_decoded = batch_log.decode("utf8")
         batch_json_loaded = json.loads(batch_decoded)
         for each in batch_json_loaded:
-            analyze.count += 1 
             print(each)
-            print(batch_json_loaded)
 
 
 class consumer():
