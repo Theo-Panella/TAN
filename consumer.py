@@ -32,13 +32,18 @@ class analyze():
     def cria_ficha(objetos, item_mensagem):
         ficha = analyze.ficha
         try:
-            if (ficha.get(objetos.get("ip")) or ficha.get(objetos.get("rhost"))):
-                print(f"{objetos['ip']} já está cadastrado no arquivo")
-                return
-            
-            if nome_ficha := (objetos.get("ip") or objetos.get("rhost")):
-                ficha[nome_ficha] = {"Servidor_acessado": objetos.get("host"), "Usuario_usado": objetos.get("user"), "pattern_encontrado": item_mensagem.get("nome_pattern")}
-               
+            if nome_ficha := objetos.get("ip") or objetos.get("rhost"):
+                if (ficha.get(objetos.get("ip")) or ficha.get(objetos.get("rhost"))):
+                        lista_de_patterns = ficha[nome_ficha]["patterns_encontrados"]
+                        if lista_de_patterns.get(item_mensagem.get("nome_pattern")):
+                            ficha[nome_ficha]["patterns_encontrados"][item_mensagem.get("nome_pattern")]["Ocorrencias"] += 1
+                            return
+                        else:
+                            ficha[nome_ficha]["patterns_encontrados"][item_mensagem.get("nome_pattern")] = {"Servidor_acessado": objetos.get("host"), "Usuario_usado": objetos.get("user"), "Ocorrencias": 1}
+                            return
+                               
+                ficha[nome_ficha] = {"patterns_encontrados": {item_mensagem.get("nome_pattern"): {"Servidor_acessado": objetos.get("host"), "Usuario_usado": objetos.get("user"), "Ocorrencias": 1}}}
+
         except Exception as error:
             print(error)
 
@@ -48,7 +53,7 @@ class analyze():
         for item_message in batch_json_loaded:
             analyze.cria_ficha(item_message["campos"], item_message)
         with open(env_vars.path_for_ficha,"w") as arquivo_da_ficha: 
-                json.dump(analyze.ficha, arquivo_da_ficha)
+                json.dump(analyze.ficha, arquivo_da_ficha, indent=4, ensure_ascii=False)
 
 class consumer():
     @staticmethod
