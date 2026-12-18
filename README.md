@@ -1,4 +1,4 @@
-# TAN — Consumer de logs
+# TAN — Trying Again Nerdy
 
 Consumer em Python que lê lotes de logs já parseados de uma fila do RabbitMQ e monta uma **ficha por IP de origem**, com quantas vezes cada pattern apareceu. A ficha é a base para correlacionar eventos de um mesmo atacante.
 
@@ -44,10 +44,6 @@ O consumer lê a fila `openssh` (durable).
 ```
 
 A chave é `campos.ip` ou, se ele não existir, `campos.rhost`. `Servidor_acessado` guarda o valor do **primeiro** evento daquele pattern. `Usuario_usado` lista todos os usuários distintos tentados, na ordem em que apareceram. Quando um evento chega sem usuário, a lista recebe `"Null user for this operation"`, porque isso também faz parte do padrão de ataque: no `PamAuthFailure`, por exemplo, indica tentativa com um usuário que não existe no sistema.
-
-## Estado atual
-
-Conferido contra os 24 arquivos de log do OpenSSH: 99 de 100 pares (IP, pattern) batem exatamente. O único que diverge é o caso da última linha, descrito no TODO.
 
 ## TODO
 
