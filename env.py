@@ -12,6 +12,7 @@ class env_vars():
         set_key(".env", "USUARIO_RABBITMQ", ask_user)
         set_key(".env", "PASSWD_RABBITMQ", ask_passwd)
         set_key(".env", "ADDR_RABBITMQ", ask_addr)
+        set_key(".env", "PATH_FICHA_JSON", ask_json_path)
     
     user_rabbitmq   = os.getenv("USUARIO_RABBITMQ")
     passwd_rabbitmq = os.getenv("PASSWD_RABBITMQ")

@@ -9,7 +9,6 @@ class consumer():
     async def process_message(message: aio_pika.abc.AbstractIncomingMessage,) -> None:
         async with message.process():
             analyze.catch_each_log(message.body)
-            await asyncio.sleep(1)
 
     @staticmethod
     async def main() -> None:

@@ -14,12 +14,28 @@ class analyze():
                         lista_de_patterns = ficha[nome_ficha]["patterns_encontrados"]
                         if lista_de_patterns.get(item_mensagem.get("nome_pattern")):
                             ficha[nome_ficha]["patterns_encontrados"][item_mensagem.get("nome_pattern")]["Ocorrencias"] += 1
+
+                            if lista_de_usuarios := ficha[nome_ficha]["patterns_encontrados"][item_mensagem.get("nome_pattern")].get("Usuario_usado"):
+                                if not objetos.get("user") in lista_de_usuarios and objetos.get("user") != None:
+                                    ficha[nome_ficha]["patterns_encontrados"][item_mensagem.get("nome_pattern")]["Usuario_usado"].append(objetos.get("user"))
                             return
                         else:
-                            ficha[nome_ficha]["patterns_encontrados"][item_mensagem.get("nome_pattern")] = {"Servidor_acessado": objetos.get("host"), "Usuario_usado": objetos.get("user"), "Ocorrencias": 1}
+                            ficha[nome_ficha]["patterns_encontrados"][item_mensagem.get("nome_pattern")] = {
+                                "Servidor_acessado": objetos.get("host"),
+                                "Usuario_usado": ["Null user for this operation"] if objetos.get("user") == None else [objetos.get("user")],
+                                "Ocorrencias": 1
+                                }
                             return
                                
-                ficha[nome_ficha] = {"patterns_encontrados": {item_mensagem.get("nome_pattern"): {"Servidor_acessado": objetos.get("host"), "Usuario_usado": objetos.get("user"), "Ocorrencias": 1}}}
+                ficha[nome_ficha] = {
+                    "patterns_encontrados": {
+                        item_mensagem.get("nome_pattern"): {
+                            "Servidor_acessado": objetos.get("host"),
+                            "Usuario_usado": ["Null user for this operation"] if objetos.get("user") == None else [objetos.get("user")],
+                            "Ocorrencias": 1
+                            }
+                        }
+                    }
 
         except Exception as error:
             print(error)
